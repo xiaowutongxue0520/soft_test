@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鼎盛建筑 - 匠心筑造品质生活</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #8B4513;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2.5rem;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #8B4513;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1920&h=800&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 14rem 0 10rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #8B4513;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 69, 19, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .services {
+            padding: 6rem 0;
+            background: #fafafa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: #2c2c2c;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #8B4513;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e8e8e8;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #8B4513, #a0522d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #2c2c2c;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .projects {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .project-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 2rem;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover .overlay {
+            transform: translateY(0);
+        }
+
+        .project-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        .about {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #2c2c2c 0%, #1a1a1a 100%);
+            color: white;
+        }
+
+        .about .section-title {
+            color: white;
+        }
+
+        .about .section-title::after {
+            background: #8B4513;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(139, 69, 19, 0.2);
+            border-radius: 10px;
+        }
+
+        .stat-box h4 {
+            font-size: 2.2rem;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .process {
+            padding: 6rem 0;
+            background: #fafafa;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-item::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #ddd;
+            z-index: -1;
+        }
+
+        .step-item:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #8B4513, #a0522d);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .step-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2c2c2c;
+        }
+
+        .step-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .testimonials {
+            padding: 6rem 0;
+            background: white;
+        }
+
+        .testimonials-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-item {
+            padding: 3rem;
+            background: #fafafa;
+            border-radius: 15px;
+        }
+
+        .testimonial-item p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: #8B4513;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .author-info h5 {
+            font-size: 1.1rem;
+            color: #2c2c2c;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .contact {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #8B4513 0%, #a0522d 100%);
+            color: white;
+        }
+
+        .contact .section-title {
+            color: white;
+        }
+
+        .contact .section-title::after {
+            background: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .contact-info {
+            padding: 2rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item .icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-item p {
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #8B4513;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            background: #8B4513;
+            border: none;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #2c2c2c;
+            color: white;
+            padding: 4rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: #8B4513;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #8B4513;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">鼎盛建筑</div>
+                <ul class="nav-links">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#services">服务范围</a></li>
+                    <li><a href="#projects">工程案例</a></li>
+                    <li><a href="#about">关于我们</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>匠心筑造品质生活</h1>
+            <p>鼎盛建筑 - 30年专注建筑工程，打造精品工程典范</p>
+            <a href="#contact" class="btn">获取报价</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">服务范围</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon">🏢</div>
+                    <h3>建筑设计</h3>
+                    <p>提供专业的建筑设计方案，注重美学与功能的完美结合</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏗️</div>
+                    <h3>工程施工</h3>
+                    <p>高标准施工管理，确保工程质量与安全</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏠</div>
+                    <h3>住宅建设</h3>
+                    <p>打造舒适宜居的高品质住宅项目</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏭</div>
+                    <h3>商业建筑</h3>
+                    <p>专业的商业综合体设计与施工服务</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🏛️</div>
+                    <h3>公共建筑</h3>
+                    <p>政府及公共设施建设的可靠合作伙伴</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon">🔧</div>
+                    <h3>装修装饰</h3>
+                    <p>室内外装修装饰，营造高品质空间</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">工程案例</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=400&fit=crop" alt="商业综合体">
+                    <div class="overlay">
+                        <h3>城市商业广场</h3>
+                        <p>建筑面积12万平方米，集购物、餐饮、娱乐于一体</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop" alt="住宅小区">
+                    <div class="overlay">
+                        <h3>绿城花园小区</h3>
+                        <p>30栋高品质住宅，配套完善的现代化社区</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=600&h=400&fit=crop" alt="办公大楼">
+                    <div class="overlay">
+                        <h3>科技大厦</h3>
+                        <p>28层智能化写字楼，甲级办公标准</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=600&h=400&fit=crop" alt="学校建筑">
+                    <div class="overlay">
+                        <h3>阳光中学</h3>
+                        <p>现代化教育建筑，可容纳3000名学生</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&h=400&fit=crop" alt="医院建筑">
+                    <div class="overlay">
+                        <h3>市立医院新院区</h3>
+                        <p>综合性三甲医院，医疗设施先进完善</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1503652544208-6bae3f995985?w=600&h=400&fit=crop" alt="酒店建筑">
+                    <div class="overlay">
+                        <h3>五星商务酒店</h3>
+                        <p>高端酒店设计，豪华舒适的入住体验</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于我们</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>鼎盛建筑 - 三十年匠心传承</h3>
+                    <p>鼎盛建筑成立于1994年，是一家具有国家一级资质的综合性建筑企业。三十年来，我们始终秉承"质量第一、信誉至上"的经营理念，专注于各类建筑工程的设计与施工。</p>
+                    <p>公司拥有专业的设计团队、经验丰富的施工队伍和先进的施工设备，能够为客户提供从规划设计到竣工交付的一站式服务。至今已完成各类工程项目超过500个，获得多项国家及省级优质工程奖。</p>
+                    <div class="about-stats">
+                        <div class="stat-box">
+                            <h4>30+</h4>
+                            <p>年行业经验</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>500+</h4>
+                            <p>完成项目</p>
+                        </div>
+                        <div class="stat-box">
+                            <h4>1000万+</h4>
+                            <p>平方米建筑面积</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div style="background: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=400&fit=crop'); background-size: cover; border-radius: 15px; height: 350px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="process">
+        <div class="container">
+            <h2 class="section-title">服务流程</h2>
+            <div class="process-steps">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h4>咨询洽谈</h4>
+                    <p>了解客户需求，提供专业建议</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h4>方案设计</h4>
+                    <p>定制专属设计方案</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h4>合同签订</h4>
+                    <p>明确双方权利义务</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h4>工程施工</h4>
+                    <p>高标准施工管理</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <h4>竣工验收</h4>
+                    <p>交付合格工程</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">客户评价</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial-item">
+                    <p>"鼎盛建筑的专业团队给我们留下了深刻印象。从设计到施工，每个环节都精益求精，最终交付的工程质量超出预期。强烈推荐！"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👤</div>
+                        <div class="author-info">
+                            <h5>张总</h5>
+                            <p>某房地产开发公司</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">联系我们</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>联系方式</h3>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <p>北京市朝阳区建国路88号鼎盛大厦</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📞</div>
+                        <p>400-888-9999</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📧</div>
+                        <p>contact@dingsheng.com</p>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">⏰</div>
+                        <p>周一至周六 8:00-18:00</p>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">姓名</label>
+                        <input type="text" id="name" placeholder="请输入您的姓名">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">电话</label>
+                        <input type="tel" id="phone" placeholder="请输入您的电话">
+                    </div>
+                    <div class="form-group">
+                        <label for="project">项目类型</label>
+                        <input type="text" id="project" placeholder="请描述您的项目">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">留言</label>
+                        <textarea id="message" placeholder="请输入您的需求"></textarea>
+                    </div>
+                    <button type="submit" class="btn">提交咨询</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>鼎盛建筑</h3>
+                    <p>三十年匠心传承，筑造品质生活</p>
+                </div>
+                <div class="footer-section">
+                    <h3>服务范围</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">建筑设计</a></li>
+                        <li><a href="#services">工程施工</a></li>
+                        <li><a href="#services">住宅建设</a></li>
+                        <li><a href="#services">商业建筑</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">首页</a></li>
+                        <li><a href="#projects">工程案例</a></li>
+                        <li><a href="#about">关于我们</a></li>
+                        <li><a href="#contact">联系我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>联系方式</h3>
+                    <p>📞 400-888-9999</p>
+                    <p>📧 contact@dingsheng.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 鼎盛建筑. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
